@@ -10,8 +10,15 @@ from flask_login import (
 from sqlalchemy.exc import IntegrityError
 
 from src.app import db
-from src.models import User
-from src.forms import RegistrationForm, LoginForm, LogoutForm
+from src.models import User, Incident
+from src.forms import (
+    RegistrationForm, LoginForm, LogoutForm,
+    IncidentForm, DeleteForm
+)
+from src.services.incident_service import (
+    create_incident, get_incidents,
+    update_incident, delete_incident
+)
 
 
 main = Blueprint("main", __name__)
@@ -89,3 +96,57 @@ def logout():
     logout_user()
     flash("You have been logged out.", "success")
     return redirect(url_for("main.index"))
+
+
+@main.route("/incidents")
+@login_required
+def incidents():
+    records = get_incidents(current_user.id)
+    return render_template(
+        "incidents.html", incidents=records, form=DeleteForm()
+    )
+
+
+@main.route("/incidents/create", methods=["GET", "POST"])
+@login_required
+def create():
+    form = IncidentForm()
+
+    if form.validate_on_submit():
+        create_incident(form, current_user.id)
+        flash("Incident created successfully.")
+        return redirect(url_for("main.incidents"))
+
+    return render_template("incident_form.html", form=form)
+
+
+@main.route("/incidents/<int:id>/edit", methods=["GET", "POST"])
+@login_required
+def edit(id):
+    incident = Incident.query.filter_by(
+        id=id, user_id=current_user.id
+    ).first_or_404()
+
+    form = IncidentForm(obj=incident)
+
+    if form.validate_on_submit():
+        update_incident(incident, form)
+        flash("Incident updated successfully.")
+        return redirect(url_for("main.incidents"))
+
+    return render_template("incident_form.html", form=form)
+
+
+@main.route("/incidents/<int:id>/delete", methods=["POST"])
+@login_required
+def delete(id):
+    incident = Incident.query.filter_by(
+        id=id, user_id=current_user.id
+    ).first_or_404()
+
+    if not DeleteForm().validate_on_submit():
+        abort(400)
+
+    delete_incident(incident)
+    flash("Incident deleted successfully.")
+    return redirect(url_for("main.incidents"))

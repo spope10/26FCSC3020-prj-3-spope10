@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+    <h2>Incident Details</h2>
+
+    <form method="post">
+        {{ form.hidden_tag() }}
+
+        <p>{{ form.title.label }}<br>{{ form.title() }}</p>
+
+        <p>{{ form.description.label }}<br>
+           {{ form.description() }}</p>
+
+        <p>{{ form.severity.label }}<br>
+           {{ form.severity() }}</p>
+
+        <p>{{ form.status.label }}<br>
+           {{ form.status() }}</p>
+
+        {% for field in form %}
+            {% for error in field.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {{ form.submit() }}
+    </form>
+
+    <a href="{{ url_for('main.incidents') }}">Cancel</a>
+{% endblock %}
