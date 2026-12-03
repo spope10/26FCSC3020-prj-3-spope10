@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+    <h2>Cybersecurity Incident Management</h2>
+
+    {% if current_user.is_authenticated %}
+        <p>Welcome, {{ current_user.name }}!</p>
+    {% else %}
+        <p>Register or log in to manage your incidents.</p>
+    {% endif %}
+{% endblock %}
