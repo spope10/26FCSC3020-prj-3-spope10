@@ -203,8 +203,28 @@ is unavailable on the development computer.
 
 # Self and Team Evaluation
 
-Pending final self-evaluation.
+Your Name: Pope_Soni
+
+Rating Scale: 1 (strongly disagree) to 5 (strongly agree).
+
+- [5] I made meaningful contributions to the project.
+- [5] My contributions were valuable to the project's success.
+- [N/A] I supported collaboration within the team.
+- [5] I took initiative and responsibility for my work.
+- [5] I communicated effectively and was dependable.
+- [N/A] I was present and available to the team as expected.
+- [N/A] I fostered trust within the team.
+- [N/A] I helped resolve team disagreements.
+- [5] I took responsibility for project decisions.
+
+I independently planned, designed, developed, tested, and
+documented SecureTrack. I followed Scrum across three sprints
+and resolved several technical issues during development.
+I completed all six user stories and achieved 92% code coverage.
+This project helped me improve my understanding of software
+engineering, secure coding, automated testing, and Git workflows.
 
 This is a one-person project. Teammate evaluations
 are not applicable.
+
 
