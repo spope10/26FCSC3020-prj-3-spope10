@@ -23,6 +23,20 @@ users cannot access incidents owned by other users.
 
 Sprint 1 is still awaiting code review.
 
+## 12/05/2026 13:49
+
+Participants: Soni Pope
+
+Completed all nine automated tests with 92% code coverage.
+Fixed Selenium timing issues and verified incident security.
+Flake8 reported no errors.
+
+Created the Dockerfile, three UML diagrams, and burndown chart.
+Docker deployment is pending because Docker is unavailable.
+
+The remaining tasks are README documentation, self-evaluation,
+and branch integration.
+
 # Sprint Review
 
 Date/Time:
@@ -38,3 +52,4 @@ Date/Time:
 Participants: Soni Pope
 
 Notes: Pending.
+
