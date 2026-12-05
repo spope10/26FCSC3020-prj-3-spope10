@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+    <h2>My Incidents</h2>
+
+    <a href="{{ url_for('main.create') }}">Report Incident</a>
+
+    {% for incident in incidents %}
+        <hr>
+        <h3>{{ incident.title }}</h3>
+        <p>{{ incident.description }}</p>
+        <p>Severity: {{ incident.severity }}</p>
+        <p>Status: {{ incident.status }}</p>
+
+        <a href="{{ url_for('main.edit', id=incident.id) }}">
+            Edit
+        </a>
+
+        <form method="post"
+              action="{{ url_for('main.delete', id=incident.id) }}">
+            {{ form.hidden_tag() }}
+            {{ form.submit() }}
+        </form>
+    {% else %}
+        <p>No incidents reported.</p>
+    {% endfor %}
+{% endblock %}
