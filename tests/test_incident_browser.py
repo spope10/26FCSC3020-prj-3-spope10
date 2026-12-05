@@ -67,7 +67,9 @@ class IncidentBrowserTestCase(unittest.TestCase):
             "form:not([action]) input[type=submit]"
         ).click()
 
-        driver.get(self.base_url + "/login")
+        WebDriverWait(driver, 10).until(
+            lambda d: d.current_url == self.base_url + "/login"
+        )
         driver.find_element(By.NAME, "email").send_keys(
             "browser@example.com"
         )
@@ -78,6 +80,10 @@ class IncidentBrowserTestCase(unittest.TestCase):
             By.CSS_SELECTOR,
             "form:not([action]) input[type=submit]"
         ).click()
+
+        WebDriverWait(driver, 10).until(
+            lambda d: d.current_url == self.base_url + "/"
+        )
 
         driver.get(self.base_url + "/incidents/create")
         driver.find_element(By.NAME, "title").send_keys(
