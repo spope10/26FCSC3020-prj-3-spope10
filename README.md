@@ -150,7 +150,7 @@ the third on testing, deployment, and documentation.
 |---|---|---|---|---|---|
 |1|US#1, US#2|12/02/26|12/02/26|US#1, US#2|Authentication implemented|
 |2|US#3-US#6|12/02/26|12/02/26|US#3-US#6|Incident management implemented|
-|3|Testing, deployment, documentation|12/02/26|Pending|Testing and documentation|Docker deployment pending|
+|3|Testing, deployment, documentation|12/02/26|12/05/26|Testing and documentation|Docker deployment pending|
 
 Scrum meeting notes are available in the [scrum](scrum/) folder.
 
@@ -226,5 +226,6 @@ engineering, secure coding, automated testing, and Git workflows.
 
 This is a one-person project. Teammate evaluations
 are not applicable.
+
 
 
