@@ -1,176 +1,231 @@
-# Overview
+﻿# Overview
 
-The goal of this assignment is to give you a final opportunity to apply key software engineering practices covered throughout the semester, including project management, teamwork, version control, design, coding best practices, object-oriented principles, and quality assurance. 
+## SecureTrack
 
-# Instructions
+Author: Soni Pope
 
-You and your team of up to 3 members have the freedom to choose what to implement for this project, provided you meet the requirements outlined in this section. The first requirement is that the software must be a web application, with the backend written in Python and supporting user creation and authentication. Additionally, you are required to use Scrum as your development methodology, completing at least three sprints during the project. Meetings should be documented with notes saved in the **scrum** folder, using the provided template ([scrum/sprint_template.md]). Proper documentation of Scrum meetings—such as planning, daily scrums, reviews, and retrospectives—helps track progress, identify issues, and maintain transparency throughout the project.
+Project Type: One-person project
 
-The project should be organized in a separate GitHub public repository that you will create under the [colorado-online](https://github.com/colorado-online) organization. Add all team members and the instructor as collaborators to ensure proper access and collaboration. The project's repository should maintain two long-lived branches: 
+SecureTrack is a web application designed to help users report,
+organize, and manage cybersecurity incidents. Its mission is to
+provide a simple and secure way to track incidents, monitor their
+severity, and update their status.
 
-* **main**: for the stable release and
-* **dev**: for ongoing development. 
+Each user can manage their own incidents while keeping their
+information private from other users.
 
-To preserve code quality, the **main** branch must be protected and require a code review before any pull request is approved. This workflow promotes stability, accountability, and best practices in version control.
+Repository: https://github.com/spope10/26FCSC3020-prj-3-spope10
 
-```
-Share the URL of your project's GitHub repository here.
-```
+## Use Case Diagram
 
-The repository should have, at a minimum, the following structure:
+```mermaid
+flowchart LR
+    User((User))
 
-```
-README.md
-Dockerfile
-docker-compose.yml (only if using a multi-layer architecture)
-requirements.txt
-src/
-tests/
-uml/
-scrum/
-htmlcov/
-```
+    subgraph SecureTrack
+        UC1([Register])
+        UC2([Login / Logout])
+        UC3([Report Incident])
+        UC4([View Incidents])
+        UC5([Edit Incident])
+        UC6([Delete Incident])
+    end
 
-Feel free to add other folders and files as needed. 
-
-Use the provided [README_TEMPLATE.md](README_TEMPLATE.md) as the basis for the repository’s **README.md** file.
-
-All source code must include a consistent header comment with a brief description and the author(s). It should comply with the PEP 8 style standard and will be reviewed for best practices, including proper commenting, meaningful naming, clean formatting, effective function decomposition, adherence to object-oriented principles, robust error handling, and other quality guidelines.
-
-Provide at least one **white-box** test and one **black-box** test, neither related to user creation or authentication. **White-box** testing focuses on the internal logic and structure of the code, while **black-box** testing validates functionality from the user’s perspective without considering the internal implementation. Additionally, generate a **test coverage** report under **htmlcov** using Python’s coverage tool to show how much of the code is exercised by your tests.
-
-The final product must be deployed using Docker containerization technology and include all project dependencies frozen in a **requirements.txt** file. Optionally, you should provide database persistence using a database other than SQLite and follow at least a three-layer software architecture. In that case, deployment must be done with **Docker Compose**, using a minimum of two containers to ensure modularity and scalability.
-
-A final progress report must be created. We suggest using the provided burndown template. A generated image from the burndown chart should be displayed in the GitHub repository's README. 
-
-# Self and Team Evaluation 
-
-Please reflect on both your own contributions and those of your teammates using the descriptions provided for each dimension. You may refer back to these descriptions as you consider each person's role in the project.
-
-* Meaningful Contributions: Consider how often and significantly the person contributed to the project. This includes writing code, testing, researching, documenting, or helping solve problems.
-* Value of Contributions: Value goes beyond technical input. It includes contributions in organization, communication, conflict resolution, and other areas that support team success.
-* Collaboration: Collaboration ranges from baseline participation-such as responding when asked-to proactive support like initiating discussions and resolving misunderstandings. Collaboration: can range from basic participation—such as responding when asked—to proactive engagement, like initiating discussions and helping resolve misunderstandings.
-* Initiative and Responsibility: Initiative means stepping up without needing to be asked. Responsibility includes owning tasks, meeting deadlines, and following through on commitments.
-* Communication and Dependability: This includes keeping teammates informed, communicating challenges, and reliably completing assigned tasks.
-* Presence and Availability: Reflect on how consistently the person was present and reachable—attending meetings, responding to messages, and participating in team activities. Note that some team members may contribute meaningfully but be less available than expected.
-* Trust Building: Trust is essential for team success because it creates the foundation for effective collaboration, communication, and accountability. When team members trust each other, they feel safe sharing ideas, asking questions, and giving honest feedback—without fear of judgment or retaliation.
-* Conflict Resolution: Conflict resolution is the process of addressing and resolving disagreements in a constructive and respectful way. It helps team members find common ground, maintain collaboration, and move forward productively.
-* Decision-Making: Decision-making is the process of choosing the best course of action among available options to achieve a goal. It provides direction and keeps the team moving forward.
-
-```
-Your Name: <Last_First_Name>
+    User --- UC1
+    User --- UC2
+    User --- UC3
+    User --- UC4
+    User --- UC5
+    User --- UC6
 ```
 
-Rate your collaboration using: 
-* 1 (strongly disagree)
-* 2 (disagree)
-* 3 (neutral)
-* 4 (agree) or 
-* 5 (strongly agree)
+# Design
 
+## User Stories
+
+### US#1 - User Registration (3 points)
+
+As a new user, I want to create an account so that I can use SecureTrack.
+
+Given that I provide valid registration information, when I submit
+the registration form, then my account is created.
+
+### US#2 - User Authentication (3 points)
+
+As a registered user, I want to log in and log out so that I can
+securely access my account.
+
+Given that I have valid credentials, when I log in, then I can
+access my account. When I log out, my session ends.
+
+### US#3 - Report Incident (3 points)
+
+As a user, I want to report a cybersecurity incident so that
+I can keep track of security issues.
+
+Given that I am logged in, when I submit valid incident details,
+then the incident is saved to my account.
+
+### US#4 - View Incidents (2 points)
+
+As a user, I want to view my incidents so that I can monitor
+reported security issues.
+
+Given that I am logged in, when I open My Incidents,
+then only my own incidents are displayed.
+
+### US#5 - Edit Incident (3 points)
+
+As a user, I want to update an incident so that its information
+and status remain accurate.
+
+Given that I own an incident, when I edit and save its details,
+then the updated information is displayed.
+
+### US#6 - Delete Incident (2 points)
+
+As a user, I want to delete an incident so that I can remove
+records that are no longer needed.
+
+Given that I own an incident, when I delete it,
+then it is removed from my incident list.
+
+## Sequence Diagram
+
+US#3 - Report Incident
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Browser
+    participant Route
+    participant IncidentService
+    participant Database
+
+    User->>Browser: Enter incident details
+    Browser->>Route: POST /incidents/create
+    Route->>Route: Validate form
+    Route->>IncidentService: create_incident()
+    IncidentService->>Database: Save incident
+    Database-->>IncidentService: Commit successful
+    IncidentService-->>Route: Return
+    Route-->>Browser: Redirect to incidents
+    Browser-->>User: Display incident list
 ```
-[  ] I made meaningful contributions to the project.
-[  ] My contributions were valuable to the team’s success.
-[  ] I supported collaboration within the team.
-[  ] I took initiative and responsibility for my work.
-[  ] I communicated effectively and was dependable.
-[  ] I was present and available to the team as expected.
-[  ] I fostered trust by being reliable, transparent, and respectful in all interactions.
-[  ] I helped resolve disagreements constructively, promoting understanding and collaboration.
-[  ] I contributed to or led decision-making processes with clarity, fairness, and consideration of team input.
+
+## Model
+
+```mermaid
+classDiagram
+    class User {
+        +Integer id
+        +String name
+        +String email
+        +String password_hash
+        +set_password(password)
+        +check_password(password)
+    }
+
+    class Incident {
+        +Integer id
+        +String title
+        +Text description
+        +String severity
+        +String status
+        +DateTime created_at
+        +Integer user_id
+    }
+
+    User "1" -- "0..*" Incident : owns
 ```
 
-```
-Teamate's Name: <Last_First_Name>
-```
+# Development Process
 
-Rate their collaboration using: 
-* 1 (strongly disagree)
-* 2 (disagree)
-* 3 (neutral)
-* 4 (agree) or 
-* 5 (strongly agree)
+SecureTrack was developed as a one-person project using Scrum.
+The project was divided into three sprints. The first focused
+on authentication, the second on incident management, and
+the third on testing, deployment, and documentation.
 
-```
-[  ] The team member made meaningful contributions to the project.
-[  ] The team member  contributions were valuable to the team’s success.
-[  ] The team member supported collaboration within the team.
-[  ] The team member took initiative and responsibility for my work.
-[  ] The team member communicated effectively and was dependable.
-[  ] The team member was present and available to the team as expected.
-[  ] The team member fostered trust by being reliable, transparent, and respectful in all interactions.
-[  ] The team member helped resolve disagreements constructively, promoting understanding and collaboration.
-[  ] The team member contributed to or led decision-making processes with clarity, fairness, and consideration of team input.
-```
+|Sprint#|Goals|Start|End|Done|Observations|
+|---|---|---|---|---|---|
+|1|US#1, US#2|12/02/26|12/02/26|US#1, US#2|Authentication implemented|
+|2|US#3-US#6|12/02/26|12/02/26|US#3-US#6|Incident management implemented|
+|3|Testing, deployment, documentation|12/02/26|12/05/26|Testing and documentation|Docker deployment pending|
 
-```
-Teammate's Name: <Last_First_Name>
-```
+Scrum meeting notes are available in the [scrum](scrum/) folder.
 
-Rate their collaboration using: 
-* 1 (strongly disagree)
-* 2 (disagree)
-* 3 (neutral)
-* 4 (agree) or 
-* 5 (strongly agree)
+## Burndown Chart
 
-```
-[  ] The team member made meaningful contributions to the project.
-[  ] The team member  contributions were valuable to the team’s success.
-[  ] The team member supported collaboration within the team.
-[  ] The team member took initiative and responsibility for my work.
-[  ] The team member communicated effectively and was dependable.
-[  ] The team member was present and available to the team as expected.
-[  ] The team member fostered trust by being reliable, transparent, and respectful in all interactions.
-[  ] The team member helped resolve disagreements constructively, promoting understanding and collaboration.
-[  ] The team member contributed to or led decision-making processes with clarity, fairness, and consideration of team input.
-```
+![SecureTrack Burndown Chart](scrum/burndown.png)
 
-# Submission
+# Testing
 
-Only one member of the team needs to submit the ```.bundle``` repository file. The others are only required to submit this README.md file (because of the team evaluation section). 
+White-box tests verified incident creation, retrieval,
+updating, and deletion.
 
-All of the source files must have the names of all of the teammates. 
+The Selenium black-box test verified the incident management
+workflow through a web browser.
 
-# Rubric
+Security tests verified authentication requirements and
+protection against unauthorized incident access.
 
-✅ Documentation (35 points)
+|Test Type|Passed|Total|
+|---|---:|---:|
+|White-box|4|4|
+|Black-box|1|1|
+|Security|4|4|
+|Total|9|9|
 
-+5 Project README: Mission statement
-+5 Project README: Use case diagram
-+5 Project README: Sequence diagram
-+10 Project README: User stories (~6 × 1.5)
-+5 Project README: Class diagram for model classes
-+5 Project README: Test coverage report using Python’s coverage
+All nine automated tests passed in 13.085 seconds.
 
-✅ Repository & Process (30 points)
+## Code Coverage
 
-+5 GitHub repository organization, branches, and main branch protection
-+10 Scrum notes
-+15 Team/self evaluation
+|Module|Coverage|
+|---|---:|
+|app.py|93%|
+|forms.py|100%|
+|models.py|100%|
+|routes.py|85%|
+|incident_service.py|100%|
+|Total|92%|
 
-✅ Implementation & Quality (25 points)
+Flake8 reported no errors.
 
-+10 Implementation (~5 × 2)
-+5 Code inspection: PEP8 compliance
-+5 Code inspection: Comments, naming, functions, formatting, OOP best practices, error handling
-+5 Project deployment
+[HTML Coverage Report](htmlcov/index.html)
 
-✅ Testing (10 points)
+# Deployment
 
-+10 Testing requirements
+A Dockerfile and frozen requirements.txt are included.
+The application uses SQLite for database storage.
 
-Total: 100 points
+Docker deployment has not been verified because Docker
+is unavailable on the development computer.
 
-✅ Bonus (5 points)
+# Self and Team Evaluation
 
-+5 Deployment using Docker Compose and multi-layer architecture
+Your Name: Pope_Soni
 
-❌ Penalties
+Rating Scale: 1 (strongly disagree) to 5 (strongly agree).
 
--10 User creation not available/working
--10 User authentication not available/working
--5 For each user story not completed (up to 25 points deduction)
--5 Main branch does not have consistent commits
--5 Dev branch does not have consistent commits
--5 No burndown chart was created
+- [5] I made meaningful contributions to the project.
+- [5] My contributions were valuable to the project's success.
+- [N/A] I supported collaboration within the team.
+- [5] I took initiative and responsibility for my work.
+- [5] I communicated effectively and was dependable.
+- [N/A] I was present and available to the team as expected.
+- [N/A] I fostered trust within the team.
+- [N/A] I helped resolve team disagreements.
+- [5] I took responsibility for project decisions.
+
+I independently planned, designed, developed, tested, and
+documented SecureTrack. I followed Scrum across three sprints
+and resolved several technical issues during development.
+I completed all six user stories and achieved 92% code coverage.
+This project helped me improve my understanding of software
+engineering, secure coding, automated testing, and Git workflows.
+
+This is a one-person project. Teammate evaluations
+are not applicable.
+
+
+
